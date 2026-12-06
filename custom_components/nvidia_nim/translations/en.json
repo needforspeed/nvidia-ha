@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "NVIDIA NIM",
+        "description": "Connect to NVIDIA NIM (build.nvidia.com). Generate a free API key at https://build.nvidia.com/settings (keys start with `nvapi-`).",
+        "data": {
+          "api_key": "API key",
+          "base_url": "Base URL"
+        }
+      },
+      "model": {
+        "title": "Choose a model",
+        "description": "Pick a chat model from the NVIDIA NIM catalog. You can change this later in the integration options. Browse models at {url}.",
+        "data": {
+          "chat_model": "Model"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to NVIDIA NIM.",
+      "invalid_auth": "Invalid authentication. Check your API key.",
+      "invalid_model": "The model was rejected by the API. Check the model id.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This account is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "NVIDIA NIM options",
+        "data": {
+          "chat_model": "Model",
+          "prompt": "Instructions",
+          "llm_hass_api": "Control Home Assistant",
+          "max_tokens": "Maximum tokens to return in response",
+          "temperature": "Temperature",
+          "top_p": "Top P",
+          "timeout": "Request timeout (seconds)"
+        }
+      }
+    },
+    "error": {
+      "model_required": "A model is required."
+    }
+  }
+}
