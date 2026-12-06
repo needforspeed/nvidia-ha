@@ -24,10 +24,30 @@ except ImportError:
 # Model id substrings that suggest a non-chat model
 # (mirrors the filtering used by the integration's config flow).
 NON_CHAT_HINTS = (
-    "embed", "rerank", "ranking", "asr", "tts", "speech", "transcri",
-    "whisper", "parakeet", "magpie", "chatterbox", "riva", "ocr", "guard",
-    "moderation", "safety", "nemoretriever", "diffusion", "image", "video",
-    "pose", "lipsync", "body", "clip",
+    "embed",
+    "rerank",
+    "ranking",
+    "asr",
+    "tts",
+    "speech",
+    "transcri",
+    "whisper",
+    "parakeet",
+    "magpie",
+    "chatterbox",
+    "riva",
+    "ocr",
+    "guard",
+    "moderation",
+    "safety",
+    "nemoretriever",
+    "diffusion",
+    "image",
+    "video",
+    "pose",
+    "lipsync",
+    "body",
+    "clip",
 )
 
 
@@ -66,10 +86,14 @@ def main() -> None:
         for model_id in ids
         if not any(hint in model_id.lower() for hint in NON_CHAT_HINTS)
     ]
-    print(f"OK: catalog reachable — {len(ids)} models visible "
-          f"({len(chat_ids)} look like chat models).")
-    print("(Note: some catalogs list models without validating the key — "
-          "the test completion below is the real auth check.)")
+    print(
+        f"OK: catalog reachable — {len(ids)} models visible "
+        f"({len(chat_ids)} look like chat models)."
+    )
+    print(
+        "(Note: some catalogs list models without validating the key — "
+        "the test completion below is the real auth check.)"
+    )
 
     # 2. Check the configured model exists.
     model = MODEL
@@ -87,9 +111,7 @@ def main() -> None:
     body = json.dumps(
         {
             "model": model,
-            "messages": [
-                {"role": "user", "content": "Reply with exactly: OK"}
-            ],
+            "messages": [{"role": "user", "content": "Reply with exactly: OK"}],
             "max_tokens": 64,
             "temperature": 0.0,
             "stream": False,
@@ -113,8 +135,7 @@ def main() -> None:
             )
         if err.code == 429:
             sys.exit(
-                "FAILED: rate limited (HTTP 429) — the key works, "
-                "retry in a minute."
+                "FAILED: rate limited (HTTP 429) — the key works, retry in a minute."
             )
         sys.exit(f"FAILED: HTTP {err.code} from chat completions: {err}")
     except urllib.error.URLError as err:
@@ -122,19 +143,20 @@ def main() -> None:
 
     try:
         reply = payload["choices"][0]["message"]["content"]
-    except (KeyError, IndexError):
-        sys.exit(
-            "FAILED: unexpected response shape: "
-            f"{json.dumps(payload)[:200]}"
-        )
+    except KeyError, IndexError:
+        sys.exit(f"FAILED: unexpected response shape: {json.dumps(payload)[:200]}")
 
     if reply:
         print(f"OK: model replied: {reply.strip()!r}")
     else:
-        print("OK: request succeeded (empty text reply — reasoning models "
-              "can spend their first tokens on <arg_key> blocks).")
-    print("Key and model verified — your NVIDIA NIM setup is ready for "
-          "the Home Assistant integration.")
+        print(
+            "OK: request succeeded (empty text reply — reasoning models "
+            "can spend their first tokens on <arg_key> blocks)."
+        )
+    print(
+        "Key and model verified — your NVIDIA NIM setup is ready for "
+        "the Home Assistant integration."
+    )
 
 
 if __name__ == "__main__":

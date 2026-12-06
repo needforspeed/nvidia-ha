@@ -1,9 +1,8 @@
 """Options flow for NVIDIA NIM Conversation."""
 
-from typing import Any, override
+from typing import Any
 
 import probatio
-
 from homeassistant.config_entries import ConfigFlowResult, OptionsFlow
 from homeassistant.const import CONF_LLM_HASS_API, CONF_PROMPT
 from homeassistant.helpers import llm
@@ -36,7 +35,6 @@ from .const import (
 class NVIDIAOptionsFlow(OptionsFlow):
     """Handle options flow for NVIDIA NIM."""
 
-    @override
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:

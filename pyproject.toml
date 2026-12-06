@@ -1,0 +1,70 @@
+[project]
+name = "nvidia-ha"
+version = "1.0.0"
+description = "NVIDIA NIM conversation agent for Home Assistant (custom integration)"
+readme = "README.md"
+requires-python = ">=3.14.2"
+
+# This is NOT a distributable Python package: the integration's runtime
+# dependency (openai) is declared in custom_components/nvidia_nim/manifest.json
+# and provided by Home Assistant itself. pyproject.toml exists purely to
+# configure the development toolchain (uv, ruff, mypy, pytest).
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    # Test harness for Home Assistant custom components. Pick the release
+    # matching your target HA version from:
+    # https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/releases
+    # 0.13.375 is the newest release at the time of writing and targets HA 2026.10.4.
+    "pytest-homeassistant-custom-component==0.13.375",
+    # Same pin as the integration's manifest.json (HA 2026.12 runtime).
+    # HA installs integration requirements lazily, so the test env needs
+    # it declared explicitly.
+    "openai==3.26.0",
+    # Requirements of the built-in `conversation` component (HA 2026.10.4),
+    # which the integration imports in tests. HA would install these
+    # lazily at runtime; the test env needs them up front.
+    "gazetteer-matcher==1.1.0",
+    "hassil==3.12.1",
+    "home-assistant-intents==2026.10.6",
+    "ruff>=0.14",
+    "mypy>=1.19",
+]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "W",   # pycodestyle warnings
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+]
+
+[tool.mypy]
+python_version = "3.14"
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+strict_equality = true
+
+# validate_config.py imports the user-created config.py (git-ignored)
+[[tool.mypy.overrides]]
+module = "config"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

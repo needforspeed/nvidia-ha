@@ -2,10 +2,9 @@
 
 from typing import Any
 
-from openai import __title__, __version__
-
 from homeassistant.const import CONF_PROMPT
 from homeassistant.core import HomeAssistant
+from openai import __title__, __version__
 
 from . import NVIDIAConfigEntry
 
@@ -25,8 +24,6 @@ async def async_get_config_entry_diagnostics(
         "state": entry.state.value,
         "base_url": entry.data.get("base_url"),
         "options": {
-            key: value
-            for key, value in entry.options.items()
-            if key not in TO_OMIT
+            key: value for key, value in entry.options.items() if key not in TO_OMIT
         },
     }

@@ -160,13 +160,37 @@ APIs warn in the logs long before anything breaks).
 
 ## Development
 
+The toolchain is managed with [uv](https://docs.astral.sh/uv/), which pins
+the Python version Home Assistant 2026.12 runs on (3.14.2) — independent of
+whatever `python3` is on your system.
+
 ```bash
-# link a checkout into a local HA config for testing
+uv sync                        # .venv with Python 3.14.2 + dev dependencies
+uv run ruff format .           # format
+uv run ruff check .            # lint
+uv run mypy custom_components validate_config.py
+uv run pytest                  # 12 unit/integration tests
+```
+
+To try the integration against a local Home Assistant config:
+
+```bash
 ln -s "$(pwd)/custom_components/nvidia_nim" /path/to/ha-config/custom_components/nvidia_nim
 ```
+
+CI (`.github/workflows/ci.yml`) runs ruff, pytest, and HA's own **hassfest**
+manifest validation on every push.
 
 Notes for contributors:
 
 - Built and verified against **Home Assistant 2026.12.0**
+- Tests run on `pytest-homeassistant-custom-component` **0.13.375**
+  (targets HA 2026.10.4 — the newest harness release at the time of writing).
+  When a harness release for a newer HA ships, bump the pin in
+  `pyproject.toml` and drop the `type: ignore[arg-type]` comments guarding
+  the httpx→httpx2 helper change.
+- Runtime dependencies are deliberately *not* declared in `pyproject.toml`:
+  the integration's `openai==3.26.0` requirement lives in `manifest.json`
+  and is installed by Home Assistant itself.
 - This repository uses git's **SHA-256 object format** (`git init
   --object-format=sha256`); clone with git ≥ 2.29

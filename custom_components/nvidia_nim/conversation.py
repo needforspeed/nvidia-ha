@@ -6,23 +6,22 @@ the OpenAI Chat Completions API exposed by NVIDIA NIM instead of the
 OpenAI Responses API.
 """
 
-from collections.abc import AsyncGenerator, AsyncIterator
 import base64
 import json
+from collections.abc import AsyncGenerator, AsyncIterator
 from pathlib import Path
 from typing import Any, Literal, override
 
 import openai
 import probatio
-from openai.types.chat import ChatCompletionChunk
-
 from homeassistant.components import conversation
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_LLM_HASS_API, CONF_PROMPT, MATCH_ALL
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers import device_registry as dr, llm
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import llm
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from openai.types.chat import ChatCompletionChunk
 
 from . import NVIDIAConfigEntry
 from .const import (
@@ -44,9 +43,7 @@ from .const import (
 PARALLEL_UPDATES = 0
 
 
-def _format_tool(
-    tool: llm.Tool, custom_serializer: Any
-) -> dict[str, Any]:
+def _format_tool(tool: llm.Tool, custom_serializer: Any) -> dict[str, Any]:
     """Format an LLM tool for the OpenAI chat completions API."""
     unsupported_keys = {"oneOf", "anyOf", "allOf", "not"}
     schema: dict[str, Any] = probatio.to_openapi(
@@ -112,9 +109,7 @@ async def _async_convert_chat_log(
 
         if isinstance(content, conversation.UserContent):
             if not content.attachments:
-                messages.append(
-                    {"role": "user", "content": content.content or ""}
-                )
+                messages.append({"role": "user", "content": content.content or ""})
                 continue
             # Vision models: images are attached as data URLs.
             parts: list[dict[str, Any]] = [
@@ -132,9 +127,7 @@ async def _async_convert_chat_log(
                 parts.append(
                     {
                         "type": "image_url",
-                        "image_url": {
-                            "url": f"data:{mime_type};base64,{encoded}"
-                        },
+                        "image_url": {"url": f"data:{mime_type};base64,{encoded}"},
                     }
                 )
             messages.append({"role": "user", "content": parts})
@@ -291,9 +284,7 @@ class NVIDIAConversationEntity(
 
         return conversation.async_get_result_from_chat_log(user_input, chat_log)
 
-    async def _async_handle_chat_log(
-        self, chat_log: conversation.ChatLog
-    ) -> None:
+    async def _async_handle_chat_log(self, chat_log: conversation.ChatLog) -> None:
         """Generate an answer for the chat log."""
         client = self.entry.runtime_data
         options = self.entry.options

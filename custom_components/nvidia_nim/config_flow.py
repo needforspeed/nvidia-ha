@@ -5,7 +5,6 @@ from typing import Any, override
 
 import openai
 import probatio
-
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_API_KEY
 from homeassistant.core import HomeAssistant, callback
@@ -56,7 +55,7 @@ async def _async_validate_input(hass: HomeAssistant, data: dict[str, Any]) -> No
     client = openai.AsyncOpenAI(
         api_key=data[CONF_API_KEY],
         base_url=data.get(CONF_BASE_URL, DEFAULT_BASE_URL),
-        http_client=get_async_client(hass),
+        http_client=get_async_client(hass),  # type: ignore[arg-type]
     )
     await client.models.list(timeout=10.0)
 
@@ -65,9 +64,7 @@ def _chat_model_ids(models: Any) -> list[str]:
     """Return model ids from a models list, excluding obvious non-chat models."""
     all_ids = sorted({model.id for model in models.data})
     chat_ids = [
-        model_id
-        for model_id in all_ids
-        if not _NON_CHAT_MODEL_PATTERN.search(model_id)
+        model_id for model_id in all_ids if not _NON_CHAT_MODEL_PATTERN.search(model_id)
     ]
     return chat_ids or all_ids
 
@@ -86,7 +83,8 @@ async def _async_validate_model(
     client = openai.AsyncOpenAI(
         api_key=data[CONF_API_KEY],
         base_url=data.get(CONF_BASE_URL, DEFAULT_BASE_URL),
-        http_client=get_async_client(hass),
+        # See note in __init__.py re: httpx2 vs the older dev harness.
+        http_client=get_async_client(hass),  # type: ignore[arg-type]
     )
     try:
         await client.chat.completions.create(
@@ -97,7 +95,7 @@ async def _async_validate_model(
         )
     except openai.AuthenticationError:
         return "invalid_auth"
-    except (openai.NotFoundError, openai.BadRequestError):
+    except openai.NotFoundError, openai.BadRequestError:
         return "invalid_model"
     except openai.OpenAIError as err:
         LOGGER.warning("Transient error validating model %s: %s", model, err)
@@ -160,7 +158,7 @@ class NVIDIAConfigFlow(ConfigFlow, domain=DOMAIN):
         client = openai.AsyncOpenAI(
             api_key=self._data[CONF_API_KEY],
             base_url=self._data.get(CONF_BASE_URL, DEFAULT_BASE_URL),
-            http_client=get_async_client(self.hass),
+            http_client=get_async_client(self.hass),  # type: ignore[arg-type]
         )
         try:
             model_ids = _chat_model_ids(await client.models.list(timeout=10.0))
