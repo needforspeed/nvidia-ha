@@ -80,9 +80,14 @@ itself is configured entirely through the UI and does not read this file.
 
 ### HACS (custom repository)
 
-1. HACS → ⋮ → **Custom repositories**
-2. Paste this repository's URL, set category to **Integration**
-3. Download **NVIDIA NIM Conversation**, then restart Home Assistant
+1. Install [HACS](https://hacs.xyz) if you haven't (works on Docker installs too)
+2. HACS → ⋮ → **Custom repositories**
+3. Paste this repository's URL, set category to **Integration**
+4. Download **NVIDIA NIM Conversation**, then restart Home Assistant
+
+Installing via HACS (rather than copying files by hand) gives you **versioned
+updates**: new GitHub releases of this repo show up as an update in
+Settings → HACS, with the version listed in the release notes.
 
 ### Manual
 
