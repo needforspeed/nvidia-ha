@@ -2,11 +2,13 @@
   "domain": "nvidia_nim",
   "name": "NVIDIA NIM",
   "after_dependencies": ["assist_pipeline", "intent"],
+  "categories": ["ai_voice.ai_models"],
   "codeowners": ["@yuncongzhang"],
   "config_flow": true,
   "dependencies": ["conversation"],
   "documentation": "https://docs.api.nvidia.com/nim/reference",
   "integration_type": "service",
+  "issue_tracker": "https://github.com/needforspeed/nvidia-ha/issues",
   "iot_class": "cloud_polling",
   "requirements": ["openai>=3.26.0"],
   "version": "1.0.0"

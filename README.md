@@ -200,3 +200,8 @@ Notes for contributors:
   and is installed by Home Assistant itself.
 - This repository uses git's **SHA-256 object format** (`git init
   --object-format=sha256`); clone with git ≥ 2.29
+
+## License
+
+[MIT](LICENSE) — the NVIDIA logo/brand is not used in the integration itself;
+the bundled icon is a neutral placeholder.
