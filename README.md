@@ -203,5 +203,7 @@ Notes for contributors:
 
 ## License
 
-[MIT](LICENSE) — the NVIDIA logo/brand is not used in the integration itself;
-the bundled icon is a neutral placeholder.
+[AGPL-3.0](LICENSE) — strong copyleft: anyone who redistributes the code **or
+runs a modified version as a network service** must share their source under
+the same license. The NVIDIA logo/brand is not used in the integration
+itself; the bundled icon is a neutral placeholder.

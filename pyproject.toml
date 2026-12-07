@@ -3,6 +3,7 @@ name = "nvidia-ha"
 version = "1.0.0"
 description = "NVIDIA NIM conversation agent for Home Assistant (custom integration)"
 readme = "README.md"
+license = "AGPL-3.0-only"
 requires-python = ">=3.14.2"
 
 # This is NOT a distributable Python package: the integration's runtime
