@@ -10,10 +10,12 @@ jobs:
     name: Ruff
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # v7+ auto-detects the remote's object format, which is required for
+      # this repository (git SHA-256 object format).
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.14"
+          python-version: "3.14.2"
       - run: pipx install uv
       - run: uv sync --locked
       - run: uv run ruff format --check .
@@ -23,17 +25,17 @@ jobs:
     name: Hassfest
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: home-assistant/actions/hassfest@master
 
   test:
     name: Pytest
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.14"
+          python-version: "3.14.2"
       - run: pipx install uv
       - run: uv sync --locked
       - run: uv run pytest -q
