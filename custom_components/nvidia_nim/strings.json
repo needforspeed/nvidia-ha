@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "NVIDIA NIM",
-        "description": "Connect to NVIDIA NIM (build.nvidia.com). Generate a free API key at https://build.nvidia.com/settings (keys start with `nvapi-`).",
+        "description": "Connect to NVIDIA NIM. Generate a free API key at {api_key_url} — keys start with `nvapi-`.",
         "data": {
           "api_key": "API key",
           "base_url": "Base URL"

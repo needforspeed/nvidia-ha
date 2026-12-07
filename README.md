@@ -150,8 +150,9 @@ You can add the integration multiple times with the same key to run several agen
   history, system-prompt building, and tool execution to HA's `ChatLog`
   (`async_provide_llm_data`, `async_add_delta_content_stream`,
   `async_get_result_from_chat_log`)
-- The OpenAI Python SDK pointed at the NVIDIA base URL, pinned to the exact version
-  core 2026.12 requires (`openai==3.26.0`) so pip never fights core's own dependency
+- The OpenAI Python SDK pointed at the NVIDIA base URL, with a requirement floor
+  matching core 2026.12 (`openai>=3.26.0`, as hassfest requires for packages HA
+  depends on) so pip never fights core's own dependency
 - No private/internal HA imports — only documented public APIs
 
 This keeps the maintenance surface small: when HA evolves its conversation internals,
@@ -190,7 +191,7 @@ Notes for contributors:
   `pyproject.toml` and drop the `type: ignore[arg-type]` comments guarding
   the httpx→httpx2 helper change.
 - Runtime dependencies are deliberately *not* declared in `pyproject.toml`:
-  the integration's `openai==3.26.0` requirement lives in `manifest.json`
+  the integration's `openai>=3.26.0` requirement lives in `manifest.json`
   and is installed by Home Assistant itself.
 - This repository uses git's **SHA-256 object format** (`git init
   --object-format=sha256`); clone with git ≥ 2.29

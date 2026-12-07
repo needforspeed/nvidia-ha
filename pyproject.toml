@@ -21,9 +21,9 @@ dev = [
     # https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/releases
     # 0.13.375 is the newest release at the time of writing and targets HA 2026.10.4.
     "pytest-homeassistant-custom-component==0.13.375",
-    # Same pin as the integration's manifest.json (HA 2026.12 runtime).
-    # HA installs integration requirements lazily, so the test env needs
-    # it declared explicitly.
+    # Matches the openai version HA 2026.12 pins for its own agents
+    # (the manifest asks for >=3.26.0). HA installs integration
+    # requirements lazily, so the test env needs it declared explicitly.
     "openai==3.26.0",
     # Requirements of the built-in `conversation` component (HA 2026.10.4),
     # which the integration imports in tests. HA would install these

@@ -146,6 +146,9 @@ class NVIDIAConfigFlow(ConfigFlow, domain=DOMAIN):
                 STEP_USER_DATA_SCHEMA, user_input
             ),
             errors=errors,
+            description_placeholders={
+                "api_key_url": "https://build.nvidia.com/settings"
+            },
         )
 
     async def async_step_model(
